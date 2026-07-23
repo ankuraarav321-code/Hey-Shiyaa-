@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shiyaa ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #090a0f, #111e38, #1a233a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        /* Night Sky Background & Stars */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.4);
+            font-size: 20px;
+            animation: floatUp 8s infinite linear;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Mountains Visual at Bottom */
+        .mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 180px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23050814" fill-opacity="1" d="M0,224L48,213.3C96,203,192,181,288,186.7C384,192,480,224,576,218.7C672,213,768,171,864,165.3C960,160,1056,192,1152,197.3C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+            background-size: cover;
+            z-index: 2;
+        }
+
+        /* Main Container Card */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* Slides styling */
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+
+        p {
+            font-size: 16px;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Options grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .opt-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .opt-btn:hover, .opt-btn.selected {
+            background: #ff69b4;
+            border-color: #ff69b4;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        /* Textarea Inputs */
+        textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px;
+            color: #fff;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            outline: none;
+            resize: none;
+        }
+
+        textarea:focus {
+            border-color: #ff69b4;
+        }
+
+        /* Action Buttons */
+        .next-btn {
+            background: linear-gradient(135deg, #ff69b4, #da70d6);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            margin-top: 10px;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        .thank-you-box {
+            display: none;
+            color: #ffb3d9;
+            font-size: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starsContainer"></div>
+    <div id="heartsContainer"></div>
+    <div class="mountains"></div>
+
+    <div class="card-container">
+        <form id="shiyaaForm" action="https://formspree.io/f/xojgkddp" method="POST">
+            
+            <div class="slide active" id="slide1">
+                <p>Hi shiyaa ye kal raat me kiya, poora zaroor visit krna aur......</p>
+                <textarea name="Page1_Thoughts" placeholder="Yahan likh skti ho..."></textarea>
+                <button type="button" class="next-btn" onclick="nextSlide()">Next ➡️</button>
+            </div>
+
+            <div class="slide" id="slide2">
+                <p>Haan, to hamari kai din se baat nhi hui, first of all kaisi ho tum pagal --</p>
+                
+                <div class="options-grid">
+                    <button type="button" class="opt-btn" onclick="selectMood('thik hu', this)">thik hu</button>
+                    <button type="button" class="opt-btn" onclick="selectMood('mast hu', this)">mast hu</button>
+                    <button type="button" class="opt-btn" onclick="selectMood('pareshan hu', this)">pareshan hu</button>
+                    <button type="button" class="opt-btn" onclick="selectMood('pagal hu', this)">pagal hu</button>
+                </div>
+                <input type="hidden" name="Page2_Selected_Option" id="selectedMoodInput">
+
+                <textarea name="Page2_Custom_Write" placeholder="Khudse likh skti ho..."></textarea>
+                <button type="button" class="next-btn" onclick="nextSlide()">Next ➡️</button>
+            </div>
+
+            <div class="slide" id="slide3">
+                <p>Tumhara music taste bhot achaa h, by the way tumhara current favourite song kaun sa h?</p>
+                <textarea name="Page3_Favourite_Song" placeholder="Yahan write kr skti ho..."></textarea>
+                <button type="button" class="next-btn" onclick="nextSlide()">Next ➡️</button>
+            </div>
+
+            <div class="slide" id="slide4">
+                <p>Mujhe pta h iss samay busy ho koi nhi but jab bhi tumhe lage ki tum free ho ya foi problem ho to mujhse share kr dena...</p>
+                <textarea name="Page4_Thoughts" placeholder="Yahan likh skti ho..."></textarea>
+                <button type="button" class="next-btn" onclick="nextSlide()">Next ➡️</button>
+            </div>
+
+            <div class="slide" id="slide5">
+                <p>Any message for me so you can write there...</p>
+                <p>Mujhe pta h mai pagla hu, abhi bhi pagalpan hi kar rha hu, but shiyaa sorry agar mai kuch galat bol du to ya koi galti kru to.</p>
+                <textarea name="Page5_Message_For_Me" placeholder="Yahan write kar sakti ho..."></textarea>
+                <button type="button" class="next-btn" onclick="nextSlide()">Next ➡️</button>
+            </div>
+
+            <div class="slide" id="slide6">
+                <p>Janti ho tumhara naam shiya kyu save kiya hu</p>
+                <textarea name="Page6_Idea" placeholder="Uska idea (yahan write kr skti ho)..."></textarea>
+                <button type="button" class="next-btn" onclick="nextSlide()">Next ➡️</button>
+            </div>
+
+            <div class="slide" id="slide7">
+                <p>Kyuki jis shreya ko mai janta tha wo mujse bhi jyada pagal thi, apni kharab cycle bji hafte me 3 baar dhulti thi 😂 but ab tum itni matured ho gyi ho ki shayad iss shreya ko mai nhi samjh paa rha, that is why i wrote your name shiyaa. 🎀</p>
+                <textarea name="Page7_Thoughts" placeholder="Yahan likh skti ho..."></textarea>
+                <button type="button" class="next-btn" onclick="nextSlide()">Next ➡️</button>
+            </div>
+
+            <div class="slide" id="slide8">
+                <p>Sach bolu to phli baar kbhi mene ye try kiya h to judge mt krna coding mujhe aati nhi h bss idhar udhar se krke ye kiya to. Thanks aur thoughts agar chaho tk share kr skti ho...</p>
+                <textarea name="Page8_Final_Thoughts" placeholder="Thoughts yahan share kr skti ho..."></textarea>
+                <button type="submit" class="next-btn">Submit & Send ❤️</button>
+            </div>
+
+        </form>
+
+        <div class="thank-you-box" id="thankYouMsg">
+            Response mil gaya! Thank you Shiyaa ❤️✨
+        </div>
+    </div>
+
+    <script>
+        // Stars generator
+        const starsContainer = document.getElementById('starsContainer');
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = `${Math.random() * 3 + 1}px`;
+            star.style.height = star.style.width;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            starsContainer.appendChild(star);
+        }
+
+        // Hearts generator
+        const heartsContainer = document.getElementById('heartsContainer');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heart.style.fontSize = `${Math.random() * 12 + 12}px`;
+            heartsContainer.appendChild(heart);
+        }
+
+        // Slide logic
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                document.getElementById(`slide${currentSlide}`).classList.remove('active');
+                currentSlide++;
+                document.getElementById(`slide${currentSlide}`).classList.add('active');
+            }
+        }
+
+        // Option selector
+        function selectMood(mood, btn) {
+            document.getElementById('selectedMoodInput').value = mood;
+            const allBtns = document.querySelectorAll('.opt-btn');
+            allBtns.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        // Form submit handling
+        const form = document.getElementById('shiyaaForm');
+        form.addEventListener('submit', function (e) {
+            setTimeout(() => {
+                form.style.display = 'none';
+                document.getElementById('thankYouMsg').style.display = 'block';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
+
